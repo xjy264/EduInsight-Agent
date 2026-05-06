@@ -22,8 +22,8 @@
         <div class="metric-value">{{ recentExam?.examName || '-' }}</div>
       </div>
       <div class="metric">
-        <div class="metric-label">最近报告</div>
-        <div class="metric-value">{{ reports.length }}</div>
+        <div class="metric-label">Agent 入口</div>
+        <div class="metric-value">对话</div>
       </div>
     </div>
 
@@ -46,6 +46,7 @@
         <el-space wrap>
           <el-button @click="$router.push('/students')">学生管理</el-button>
           <el-button @click="$router.push('/exams')">考试管理</el-button>
+          <el-button type="primary" @click="$router.push('/')">AI 助教</el-button>
           <el-button @click="$router.push('/class-analysis')">班级分析</el-button>
         </el-space>
       </div>
@@ -57,18 +58,14 @@
 import { computed, onMounted, ref } from 'vue'
 import { examApi } from '../api/exam'
 import { studentApi } from '../api/student'
-import type { Exam, LearningReport, Student } from '../api/types'
+import type { Exam, Student } from '../api/types'
 
 const students = ref<Student[]>([])
 const exams = ref<Exam[]>([])
-const reports = ref<LearningReport[]>([])
 const recentExam = computed(() => exams.value[0])
 
 onMounted(async () => {
   students.value = await studentApi.list()
   exams.value = await examApi.list()
-  if (students.value[0]?.id) {
-    reports.value = await studentApi.reports(students.value[0].id)
-  }
 })
 </script>

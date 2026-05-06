@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import AgentChatView from '../views/AgentChatView.vue'
 import DashboardView from '../views/DashboardView.vue'
+import LoginView from '../views/LoginView.vue'
 import StudentListView from '../views/StudentListView.vue'
 import StudentDetailView from '../views/StudentDetailView.vue'
 import ExamListView from '../views/ExamListView.vue'
@@ -12,7 +14,9 @@ import ReportView from '../views/ReportView.vue'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', component: DashboardView },
+    { path: '/login', component: LoginView },
+    { path: '/', component: AgentChatView },
+    { path: '/dashboard', component: DashboardView },
     { path: '/students', component: StudentListView },
     { path: '/students/:id', component: StudentDetailView },
     { path: '/exams', component: ExamListView },
@@ -23,6 +27,17 @@ const router = createRouter({
     { path: '/class-analysis', component: ClassAnalysisView },
     { path: '/exams/:examId/class-analysis', component: ClassAnalysisView }
   ]
+})
+
+router.beforeEach((to) => {
+  const token = localStorage.getItem('eduinsight_token')
+  if (to.path !== '/login' && !token) {
+    return '/login'
+  }
+  if (to.path === '/login' && token) {
+    return '/'
+  }
+  return true
 })
 
 export default router

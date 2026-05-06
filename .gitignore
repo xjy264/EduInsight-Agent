@@ -8,3 +8,6 @@ target/
 frontend/node_modules/
 frontend/dist/
 backend/target/
+agent/target/
+data/
+claw-code/

@@ -67,6 +67,68 @@ export interface StudentAnalysis {
   advantageQuestionTypes: Metric[]
 }
 
+export interface AgentMessage {
+  id?: number
+  sessionId?: string
+  userId?: number
+  role: 'user' | 'assistant' | 'system'
+  content: string
+  intent?: string
+  metadataJson?: string
+  createdAt?: string
+}
+
+export interface ScoreEntryPreviewItem {
+  questionId: number
+  questionNo: string
+  score: number
+  fullScore: number
+  valid: boolean
+  message: string
+}
+
+export interface ScoreEntryPreview {
+  actionType: string
+  student: Student
+  exam: Exam
+  items: ScoreEntryPreviewItem[]
+  warnings: string[]
+}
+
+export interface AgentChatResponse {
+  sessionId: string
+  reply: string
+  intent: string
+  pendingAction?: ScoreEntryPreview | null
+  candidates: unknown[]
+  toolResults: unknown[]
+}
+
+export interface User {
+  id: number
+  username: string
+  displayName: string
+}
+
+export interface AuthResponse {
+  token: string
+  user: User
+}
+
+export interface AgentSession {
+  id: string
+  userId: number
+  title: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ConfirmScoreEntryResponse {
+  savedScores: ScoreItem[]
+  analysisSummary: StudentAnalysis
+  reply: string
+}
+
 export interface ClassSummary {
   examId: number
   grade: string
